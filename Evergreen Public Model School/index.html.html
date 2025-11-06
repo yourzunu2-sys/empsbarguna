@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evergreen Public Model School & College, Barguna - Official Website</title>
+    <meta name="description" content="Evergreen Public Model School & College, College Road, Barguna — গুণগত শিক্ষা, আধুনিক পাঠদান এবং সর্বব্যাপী ছাত্রকল্যাণে প্রতিশ্রুতিবদ্ধ। EIIN: 139394.">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@500;700&display=swap');
+
+        :root {
+            --primary-color: #008080; 
+            --secondary-color: #2c3e50; 
+            --accent-color: #f39c12; 
+            --light-bg: #ecf0f1;
+            --white: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Roboto', sans-serif; line-height: 1.6; color: var(--secondary-color); background-color: var(--light-bg);}
+        .container { width: 90%; max-width: 1200px; margin: auto; padding: 20px 0; }
+        a { text-decoration: none; color: var(--primary-color); }
+
+        /* HEADER & NAVIGATION (SMART HEADER STYLES) */
+        header { 
+            background-color: var(--white); 
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); 
+            position: fixed; 
+            top: 0; 
+            width: 100%;
+            z-index: 1000; 
+            transition: top 0.3s ease-in-out; 
+        }
+        header.hidden { top: -100px; }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo-area { display: flex; align-items: center; }
+        .logo-area img { 
+            height: 55px; width: 55px; margin-right: 12px; 
+            border-radius: 50%; object-fit: cover;
+        } 
+        .logo-text { font-family: 'Montserrat', sans-serif; font-size: 1.5em; font-weight: 700; color: var(--secondary-color); line-height: 1.1; }
+        .logo-subtext { font-size: 0.8em; font-weight: 500; color: var(--primary-color); }
+
+        nav ul { list-style: none; display: flex; }
+        nav ul li { margin-left: 20px; } 
+        nav ul li a { color: var(--secondary-color); font-weight: 500; padding: 10px 0; transition: all 0.3s ease-in-out; position: relative; font-size: 1em; }
+        nav ul li a:hover, nav ul li a.active { color: var(--primary-color); font-weight: 700; border-bottom: 3px solid var(--accent-color); }
+
+        /* Bismillah & Motto Section Styles */
+        #bismillah {
+            background-color: var(--white);
+            padding: 10px 0;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            margin-top: 85px; 
+        }
+
+        .bismillah-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .motto-container {
+            display: flex;
+            justify-content: space-around; 
+            padding: 5px 0;
+        }
+
+        .motto-item {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.15em;
+            color: var(--secondary-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: color 0.3s;
+        }
+        .motto-item:hover {
+            color: var(--accent-color);
+        }
+
+        /* Principle Section Styles */
+        #principle-message {
+            padding: 60px 0;
+            background-color: var(--white);
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+        .principle-card {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            text-align: left;
+        }
+        .principle-photo {
+            flex-shrink: 0; 
+        }
+        .principle-photo img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+        }
+        .principle-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.8em;
+        }
+        .principle-info p {
+            font-size: 1.1em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        .principle-info .message-text {
+            font-style: italic;
+            color: #555;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 15px;
+        }
+
+        /* SSC Result Table Styles (UPDATED) */
+        .result-table-container {
+            margin-top: 30px;
+            text-align: center;
+            overflow-x: auto; /* For mobile responsiveness */
+        }
+        .ssc-result-table {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            border-collapse: collapse;
+            font-family: 'Montserrat', sans-serif;
+            min-width: 600px; /* Ensure table is readable on small screens */
+        }
+        .ssc-result-table th, .ssc-result-table td {
+            border: 2px solid var(--primary-color);
+            padding: 12px 10px;
+            text-align: center;
+        }
+        .ssc-result-table th {
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        .ssc-result-table tr:nth-child(even) { background-color: #f0fafa; }
+        .ssc-result-table td:nth-child(1) { font-weight: 700; background-color: #e6f7ff; }
+        .ssc-result-table .highlight-2025 td { 
+            background-color: var(--accent-color); 
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+        
+        /* SLIDER SPECIFIC STYLES */
+        #slider { 
+            position: relative; overflow: hidden; width: 100%; height: 650px; 
+            margin-top: 0; 
+        } 
+        .slide-item {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center;
+            opacity: 0; transition: opacity 1s ease-in-out;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .slide-item.active { opacity: 1; }
+        #slide-1 { background-image: url('https://i.postimg.cc/XJcVd2TD/Slider-1.png'); } 
+        #slide-2 { background-image: url('https://i.postimg.cc/XJcVd2TD/Slider-1.png'); } 
+        #slide-3 { background-image: url('https://i.postimg.cc/XJcVd2TD/Slider-1.png'); } 
+
+        /* Developer Section Styles */
+        #developer {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+        .developer-card {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .developer-card img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .developer-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+        .developer-card p {
+            font-size: 1.1em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        .developer-social {
+            margin-top: 15px;
+        }
+        .developer-social a {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 1.2em;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        .developer-social a:hover {
+            color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        /* General Styles (Continued) */
+        .main-content { min-height: 50vh; padding: 60px 0; }
+        h2 { font-family: 'Montserrat', sans-serif; font-size: 2.5em; margin-bottom: 40px; color: var(--secondary-color); text-align: center; position: relative; }
+        h2::after { content: ''; width: 80px; height: 4px; background-color: var(--primary-color); position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+        .btn-cta { background: var(--accent-color); color: var(--secondary-color); padding: 14px 35px; border-radius: 50px; font-weight: 700; display: inline-block; margin-top: 25px; transition: all 0.3s ease; text-transform: uppercase; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 30px; }
+        .info-grid { display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 20px; }
+        #contact-info { background-color: var(--white); border-top: 5px solid var(--primary-color); padding: 30px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        /* MEDIA QUERIES */
+        @media (max-width: 900px) {
+            .nav-content { flex-direction: column; }
+            nav ul { margin-top: 15px; justify-content: center; gap: 10px;}
+            #slider { height: 500px; } 
+            .info-grid { flex-direction: column; gap: 20px; }
+            .info-item { flex-basis: 100%; border-right: none; border-bottom: 1px solid #ddd; }
+            .info-item:last-child { border-bottom: none; }
+            .icon-list li { flex-basis: 100%; }
+            .principle-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+            .principle-info {
+                text-align: center;
+            }
+            .principle-info .message-text {
+                border-left: none;
+                padding-left: 0;
+                border-top: 2px dashed #ccc;
+                padding-top: 15px;
+            }
+            #bismillah {
+                margin-top: 120px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="container nav-content">
+            <div class="logo-area">
+                <img src="https://i.postimg.cc/LsysbQy9/Photo.jpg" alt="Evergreen Public Model School & College Logo">
+                <div class="logo-text">
+                    EVERGREEN PUBLIC MODEL<br>
+                    <span class="logo-subtext">School & College, Barguna (স্থাপিত: ২০১৭)</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#slider" class="active">হোম</a></li>
+                    <li><a href="#principle-message">অধ্যক্ষ</a></li> 
+                    <li><a href="#academics">একাডেমিক</a></li>
+                    <li><a href="#facility">সুবিধা</a></li>
+                    <li><a href="#annual-plan">পাঠ পরিকল্পনা</a></li> 
+                    <li><a href="#contact">যোগাযোগ</a></li>
+                    <li><a href="#developer">ডেভেলপার</a></li> 
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="bismillah">
+        <div class="container">
+            <p class="bismillah-text">**বিসমিল্লাহির রহমানির রহিম**</p>
+            
+            <div class="motto-container">
+                <span class="motto-item">গবেষণা</span>
+                <span class="motto-item">পরিকল্পনা</span>
+                <span class="motto-item">প্রয়োগ</span>
+                <span class="motto-item">ফলাফল</span>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="slider">
+        <div class="slide-item active" id="slide-1">
+        </div>
+        <div class="slide-item" id="slide-2">
+        </div>
+        <div class="slide-item" id="slide-3">
+        </div>
+    </section>
+
+    <section id="contact-info">
+        <div class="container info-grid">
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <p>ফোন নম্বর</p>
+                <p>**01761093193**</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-envelope"></i>
+                <p>ইমেইল</p>
+                <p>**evergreenpms2017@gmail.com**</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-id-card"></i>
+                <p>EIIN নম্বর</p>
+                <p>**139394**</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <p>অফিস সময়</p>
+                <p>সকাল 9:00 – 4:00 (শনি থেকে বৃহস্পতি)</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="principle-message">
+        <div class="container">
+            <h2>অধ্যক্ষের বাণী</h2>
+            <div class="principle-card">
+                <div class="principle-photo">
+                    <img src="https://i.postimg.cc/nzVbmHpZ/Photoshop-Extension-Image-2.png" alt="Abdul Jabbar Akon - Principle">
+                </div>
+                <div class="principle-info">
+                    <h3>আব্দুল জাব্বার আকন</h3>
+                    <p>অধ্যক্ষ, এভারগ্রিন পাবলিক মডেল স্কুল অ্যান্ড কলেজ</p>
+                    <div class="message-text">
+                        <p>
+                            "শিক্ষাই জাতির মেরুদণ্ড। একটি মানসম্মত শিক্ষা প্রতিষ্ঠান হিসেবে আমরা কেবল পুঁথিগত বিদ্যার মধ্যে সীমাবদ্ধ নই। আধুনিক শিক্ষা পদ্ধতি, নৈতিক মূল্যবোধ ও কঠোর শৃঙ্খলার সমন্বয়ে শিক্ষার্থীদের ভবিষ্যতের জন্য প্রস্তুত করাই আমাদের মূল লক্ষ্য। আমাদের দক্ষ শিক্ষক মণ্ডলী এবং সিসিটিভি নিয়ন্ত্রিত পরিবেশ আপনার সন্তানের নিরাপদ ও গুণগত শিক্ষা নিশ্চিত করবে।"
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <a href="#contact" class="btn-cta">অধ্যক্ষের সাথে যোগাযোগ</a>
+        </div>
+    </section>
+
+
+    <section id="academics" class="main-content">
+        <div class="container">
+            <h2>শিক্ষা স্তর ও শাখা সমূহ</h2>
+            <div class="section-box">
+                <p style="text-align: center; margin-bottom: 20px;">আমাদের প্রতিষ্ঠানে নিম্নলিখিত শিক্ষা স্তর ও কোর্সগুলি চালু আছে:</p>
+                <ul class="icon-list">
+                    <li><i class="fas fa-graduation-cap"></i> প্রাথমিক/জুনিয়র সেকশন</li>
+                    <li><i class="fas fa-school"></i> মাধ্যমিক (JSC/SSC) - **বাংলা ভার্সন**</li>
+                    <li><i class="fas fa-language"></i> ইংরেজি ভার্সন সেকশন (English 4U)</li>
+                    <li><i class="fas fa-user-friends"></i> **পূর্ণ রেসিডেন্সিয়াল শাখা (আবাসিক ব্যবস্থা)**</li>
+                    <li><i class="fas fa-mosque"></i> **থ্রি ল্যাংগুয়েজ নূরানী মডেল মাদরাসা**</li>
+                    <li><i class="fas fa-bullseye"></i> **ক্যাডেট ভর্তি কোচিং** (৫ম ও ৭ম শ্রেণির জন্য)</li>
+                </ul>
+            </div>
+            
+            <h2 style="margin-top: 60px;">এসএসসি পরীক্ষার ফলাফল (২০২২-২০২৫)</h2>
+            <div class="result-table-container">
+                <table class="ssc-result-table">
+                    <thead>
+                        <tr>
+                            <th>সাল</th>
+                            <th>পরীক্ষার্থীর সংখ্যা</th>
+                            <th>পাশের হার (%)</th>
+                            <th>A+ প্রাপ্তি</th>
+                            <th>বোর্ড বৃত্তি</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>২০২৫</td>
+                            <td>**১১২**</td>
+                            <td>**৯৭.৩২%**</td>
+                            <td>**৩৬**</td>
+                            <td>**১৮**</td>
+                        </tr>
+                        <tr>
+                            <td>২০২৪</td>
+                            <td>১১০</td>
+                            <td>৯৫.৫০%</td>
+                            <td>৩২</td>
+                            <td>১৫</td>
+                        </tr>
+                        <tr>
+                            <td>২০২৩</td>
+                            <td>১০২</td>
+                            <td>৯৬.৫০%</td>
+                            <td>২৮</td>
+                            <td>১৪</td>
+                        </tr>
+                        <tr>
+                            <td>২০২২</td>
+                            <td>৯৮</td>
+                            <td>৯২.৮০%</td>
+                            <td>২৫</td>
+                            <td>১০</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#academics" class="btn-cta" style="background-color: var(--primary-color); color: var(--white);">ফলাফল ও কৃতিত্ব</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="annual-plan">
+        <div class="container">
+            <h2>বাৎসরিক পাঠদান পরিকল্পনা</h2>
+            <p style="text-align: center; margin-bottom: 30px;">শিক্ষাবর্ষের বিভিন্ন স্তরের পাঠদান ও পরীক্ষা কার্যক্রমের সময়সূচি নিচে দেওয়া হলো:</p>
+            
+            <div class="plan-table-container">
+                <table class="annual-plan-table">
+                    <thead>
+                        <tr>
+                            <th>পর্ব</th>
+                            <th>সময়সীমা</th>
+                            <th>ক্লাস শুরু</th>
+                            <th>পাঠদানের কার্যক্রম</th>
+                            <th>মোট কার্যদিবস</th>
+                            <th>চূড়ান্ত ফল</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>প্রথম সাময়িক</td>
+                            <td>জানুয়ারি – এপ্রিল</td>
+                            <td>১ জানুয়ারি</td>
+                            <td>প্রথম সাময়িক পরীক্ষা</td>
+                            <td>৯৫ দিন</td>
+                            <td>এপ্রিলের শেষ সপ্তাহ</td>
+                        </tr>
+                        <tr>
+                            <td>দ্বিতীয় সাময়িক</td>
+                            <td>মে – আগস্ট</td>
+                            <td>১ মে</td>
+                            <td>দ্বিতীয় সাময়িক পরীক্ষা</td>
+                            <td>৯৬ দিন</td>
+                            <td>আগস্টের শেষ সপ্তাহ</td>
+                        </tr>
+                        <tr>
+                            <td>তৃতীয় সাময়িক</td>
+                            <td>সেপ্টেম্বর – ডিসেম্বর</td>
+                            <td>১ সেপ্টেম্বর</td>
+                            <td>তৃতীয় সাময়িক পরীক্ষা (বার্ষিক)</td>
+                            <td>৮৮ দিন</td>
+                            <td>ডিসেম্বরের শেষ সপ্তাহ</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#contact" class="btn-cta">বিস্তারিত তথ্য জানতে যোগাযোগ করুন</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="facility" class="main-content" style="background-color: var(--white);">
+        <div class="container">
+            <h2>অবকাঠামো ও বিশেষ সুবিধাসমূহ</h2>
+            
+            <div class="special-attraction">
+                <h3><i class="fas fa-star"></i> আমাদের বিশেষ আকর্ষণ <i class="fas fa-star"></i></h3>
+                <p style="font-size: 1.1em; font-weight: 500;">
+                    **Spoken English, English Debate Competition, General Knowledge, Monthly Quiz Competition and Class Viva.**
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h4><i class="fas fa-check-circle"></i> বিশেষ সুবিধাসমূহ</h4>
+                    <ul>
+                        <li><i class="fas fa-user-graduate"></i> অভিজ্ঞ শিক্ষক মণ্ডলী দ্বারা পাঠদান।</li>
+                        <li><i class="fas fa-building"></i> নিজস্ব জমিতে নতুন ভবন নির্মাণের কাজ চলছে।</li>
+                        <li><i class="fas fa-shield-alt"></i> স্কুল, ছাত্রাবাস ও ছাত্রীনিবাস **সিসি ক্যামেরা দ্বারা নিয়ন্ত্রিত**।</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h4><i class="fas fa-campground"></i> আবাসন ও নিরাপত্তা</h4>
+                    <ul>
+                        <li><i class="fas fa-bed"></i> **ছাত্র ও ছাত্রীদের জন্য আবাসিক ব্যবস্থা (পূর্ণ রেসিডেন্সিয়াল শাখা)**।</li>
+                        <li><i class="fas fa-person-booth"></i> ছাত্র ও ছাত্রীদের জন্য **আলাদা ক্যাম্পাস ও আলাদা প্রবেশ ব্যবস্থা**।
+                        <li><i class="fas fa-user-lock"></i> উভয় গেটে সার্বক্ষণিক নিরাপত্তাকর্মী দ্বারা নিয়ন্ত্রিত।</li>
+                    </ul>
+                </div>
+                <div class="feature-item">
+                    <h4><i class="fas fa-trophy"></i> শিক্ষাগত মান</h4>
+                    <ul>
+                        <li><i class="fas fa-award"></i> বিগত বছরগুলোতে জে এস সি এবং এসএসসি পরীক্ষায় **উল্লেখযোগ্য A+ প্রাপ্তি**।</li>
+                        <li><i class="fas fa-chalkboard-teacher"></i> প্রতিটি বিষয়ের উপর বিষয় ভিত্তিক অভিজ্ঞ শিক্ষক মণ্ডলী দায়িত্ব পালন করেন।</li>
+                        <li><i class="fas fa-language"></i> প্লে থেকে ৮ম শ্রেণি পর্যন্ত ইংরেজিতে ভার্সনে পাঠদান।</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section-box" style="margin-top: 40px;">
+                <h3><i class="fas fa-warehouse"></i> সাধারণ অবকাঠামো</h3>
+                <ul class="icon-list">
+                    <li><i class="fas fa-vial"></i> সুসজ্জিত বিজ্ঞান ল্যাব</li>
+                    <li><i class="fas fa-desktop"></i> আধুনিক কম্পিউটার ল্যাব</li>
+                    <li><i class="fas fa-book-open"></i> বৃহৎ লাইব্রেরি</li>
+                    <li><i class="fas fa-running"></i> বিশাল খেলার মাঠ (১৫ ডিসিম)</li>
+                    <li><i class="fas fa-bus"></i> পরিবহন ও আবাসিক সুবিধা</li>
+                </ul>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#facility" class="btn-cta" style="background-color: var(--primary-color); color: var(--white);">গ্যালারি দেখুন</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="main-content" style="background-color: var(--secondary-color);">
+        <div class="container">
+            <h2 style="color: white;">যোগাযোগ ও অনুসন্ধান</h2>
+            <div style="max-width: 600px; margin: auto;">
+                <form action="https://formspree.io/f/mgvpgonq" method="POST" class="contact-form"> 
+                    <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+                        <input type="text" name="নাম" placeholder="আপনার নাম*" required style="flex: 1;">
+                        <input type="email" name="ইমেইল" placeholder="আপনার ইমেইল*" required style="flex: 1;">
+                    </div>
+                    <input type="text" name="ফোন_নম্বর" placeholder="ফোন নম্বর" style="width: 100%; margin-bottom: 15px;">
+                    <input type="text" name="বিষয়" placeholder="যোগাযোগের বিষয়*" required style="width: 100%; margin-bottom: 15px;">
+                    <textarea name="বার্তা" rows="5" placeholder="আপনার বার্তা লিখুন..." required style="width: 100%; margin-bottom: 20px;"></textarea>
+                    
+                    <button type="submit">বার্তা পাঠান</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="developer">
+        <div class="container">
+            <h2>ওয়েবসাইট ডেভেলপার</h2>
+            <div class="developer-card">
+                <img src="https://i.postimg.cc/nrmcMFn1/5b82c72f-2e48-48bc-a1c9-a51a1356ffdd.jpg" alt="Zunayed Hasan - Developer Photo">
+                <h3>Zunayed Hasan</h3>
+                <p>Website Developer and Designer</p>
+                <div class="developer-social">
+                    <a href="https://www.facebook.com/share/16zQdzGsoU/" target="_blank"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="https://wa.me/01626538051" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="mailto:your.email@example.com"><i class="fas fa-envelope"></i> Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>**Evergreen Public Model School & College, Barguna** | EIIN: 139394</p>
+            <p>প্রতিষ্ঠা: ২০১৭ | **College Road, Barguna, Barisal Division, Bangladesh.**</p>
+            <p style="margin-top: 10px;">© 2025 সর্বস্বত্ব সংরক্ষিত। | <a href="https://www.facebook.com/epmsbarguna" target="_blank">ফেসবুক</a> | <a href="https://www.google.com/maps/search/?api=1&query=22.16103,90.12224" target="_blank">Google Map</a> (কোঅর্ডিনেটস: 22.16103, 90.12224)</p>
+        </div>
+    </footer>
+
+    <script>
+        // SLIDER LOGIC
+        document.addEventListener('DOMContentLoaded', function() {
+            let slideIndex = 0;
+            const slides = document.querySelectorAll('.slide-item');
+            const totalSlides = slides.length;
+
+            if (totalSlides === 0) return; 
+
+            function showSlides() {
+                slides.forEach(slide => slide.classList.remove('active'));
+                
+                slideIndex++;
+                if (slideIndex > totalSlides) {
+                    slideIndex = 1; 
+                } 
+
+                slides[slideIndex - 1].classList.add('active');
+
+                setTimeout(showSlides, 4000); 
+            }
+
+            slides[0].classList.add('active');
+            setTimeout(showSlides, 4000); 
+        });
+
+        // SMART HEADER LOGIC
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+
+        window.addEventListener("scroll", function() {
+            let currentScroll = window.scrollY;
+
+            if (currentScroll > lastScrollTop && currentScroll > 150) {
+                // Scroll Down - Hide the header after scrolling past 150px
+                header.classList.add("hidden");
+            } else if (currentScroll < lastScrollTop) {
+                // Scroll Up - Show the header
+                header.classList.remove("hidden");
+            }
+
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll; 
+        }, false);
+    </script>
+</body>
+</html>
